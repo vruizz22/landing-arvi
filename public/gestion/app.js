@@ -873,7 +873,7 @@ async function jpgDisp(ym, nMonths) {
 /* ================= ARCHIVOS IMPORTANTES (descargas) ================= */
 const ARCH_DIR = 'archivos-x9t4/';
 const ARCHIVOS = [
-  { g: 'ARVI Juegos', f: 'ARVI-Catalogo-2026.pdf', t: 'Catálogo 2026', d: 'Todos los juegos con fotos, capacidad, montaje y requisitos (37 páginas).', mb: 4.1, tag: 'Más nuevo' },
+  { g: 'ARVI Juegos', f: 'ARVI-Catalogo-2026.pdf', t: 'Catálogo 2026', d: 'Todos los juegos con fotos, capacidad, montaje y requisitos (36 páginas).', mb: 4.1, tag: 'Más nuevo' },
   { g: 'ARVI Juegos', f: 'ARVI-Propuesta-de-Valor-2026.pdf', t: 'Propuesta de valor y diferenciadores', d: 'Por qué elegir ARVI: experiencia, fabricación propia y sustentabilidad.', mb: 7.9 },
   { g: 'ARVI Juegos', f: 'ARVI-Colegios-Privados-y-Productoras-2026.pdf', t: 'Colegios privados y productoras', d: 'Propuesta para eventos escolares y productoras.', mb: 14.9 },
   { g: 'ARVI Juegos', f: 'ARVI-Sustentable-2026.pdf', t: 'ARVI Sustentable 2026', d: 'Proyectos y juegos sustentables (energía humana).', mb: 4.2 },
@@ -917,14 +917,14 @@ const CAT_PAGES = [
   [15, 'Cine 9D', 'Juegos mecánicos'], [16, 'Tren de Fantasía', 'Juegos mecánicos'], [18, 'Reloj Derribador', 'Juegos mecánicos'], [19, 'Pista Go Kart', 'Juegos mecánicos'],
   [20, 'Martillo Mecánico', 'Juegos mecánicos'], [21, 'Muro Inflable', 'Juegos mecánicos'], [22, 'Gladiadores', 'Juegos mecánicos'], [23, 'Inflables', 'Juegos mecánicos'], [24, 'Toro Mecánico', 'Juegos mecánicos'],
   [27, 'Acuáticos', 'Juegos acuáticos'], [28, 'Piscinas Recreativas', 'Juegos acuáticos'], [29, 'Lanchitas a Manivela', 'Juegos acuáticos'],
-  [30, 'Giroscopio Manual', 'Juegos sustentables'], [31, 'Sillitas Voladoras Sustentables', 'Juegos sustentables'], [32, 'Carrusel Sustentable', 'Juegos sustentables'], [33, 'Muro ECO', 'Juegos sustentables'], [34, 'Próximamente (en fabricación)', 'Juegos sustentables'],
-  [14, 'Carrusel Inclusivo', 'Juegos inclusivos'], [35, 'Paneles Deportivos Inclusivos', 'Juegos inclusivos'],
-  [17, 'Stand Feria Americana', 'Complementarios'], [25, 'Zona de Circo', 'Complementarios'], [26, 'Complementarios decorativos', 'Complementarios'], [36, 'Generadores', 'Complementarios'],
-  [37, 'Contáctanos (cierre)', 'Inicio y contacto'],
+  [30, 'Giroscopio Manual', 'Juegos sustentables'], [31, 'Sillitas Voladoras Sustentables', 'Juegos sustentables'], [32, 'Carrusel Sustentable', 'Juegos sustentables'], [33, 'Próximamente (en fabricación)', 'Juegos sustentables'],
+  [14, 'Carrusel Inclusivo', 'Juegos inclusivos'], [34, 'Paneles Deportivos Inclusivos', 'Juegos inclusivos'],
+  [17, 'Stand Feria Americana', 'Complementarios'], [25, 'Zona de Circo', 'Complementarios'], [26, 'Complementarios decorativos', 'Complementarios'], [35, 'Generadores', 'Complementarios'],
+  [36, 'Contáctanos (cierre)', 'Inicio y contacto'],
 ].map(([n, t, g]) => ({ n, t, g }));
 const CAT_GROUPS = ['Inicio y contacto', 'Juegos mecánicos', 'Juegos acuáticos', 'Juegos sustentables', 'Juegos inclusivos', 'Complementarios'];
-function catSel() { try { const v = JSON.parse(localStorage.getItem('arvi_cat_sel') || 'null'); if (Array.isArray(v)) return new Set(v); } catch (e) { } return new Set(CAT_PAGES.map(p => p.n)); }
-function catSave(sel) { try { localStorage.setItem('arvi_cat_sel', JSON.stringify([...sel])); } catch (e) { } }
+function catSel() { try { const v = JSON.parse(localStorage.getItem('arvi_cat_sel36') || 'null'); if (Array.isArray(v)) return new Set(v); } catch (e) { } return new Set(CAT_PAGES.map(p => p.n)); }
+function catSave(sel) { try { localStorage.setItem('arvi_cat_sel36', JSON.stringify([...sel])); } catch (e) { } }
 let CAT_BYTES = null;
 function loadScript(src) { return new Promise((ok, ko) => { if ([...document.scripts].some(s => s.src.endsWith(src))) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); }
 VIEWS.catalogo = () => {
