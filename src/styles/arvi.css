@@ -552,3 +552,86 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
   .nav a{font-size:22px;font-family:var(--f-display);padding:12px 6px;border-bottom:1px solid var(--line);border-radius:0}
   .finder{padding:12px}
 }
+
+/* ===== Anuncio ARVI Algarrobo (nueva ubicación) ===== */
+.alg{position:relative;overflow:hidden;color:var(--white);padding:150px 0 70px;background:linear-gradient(180deg,var(--g950) 0%,var(--g800) 38%,var(--g500) 70%,var(--y500) 100%)}
+.alg-rays{position:absolute;left:50%;top:40%;width:2400px;height:2400px;margin:-1200px 0 0 -1200px;background:repeating-conic-gradient(from 0deg,rgba(255,217,90,.13) 0 7.5deg,transparent 7.5deg 15deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 55%);mask:radial-gradient(circle,#000 8%,transparent 55%);pointer-events:none}
+.alg-bunting{position:absolute;left:0;top:84px;width:100%;height:60px;opacity:.95;pointer-events:none}
+.alg .wrap{position:relative;z-index:2}
+.alg-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
+.alg-badge{display:inline-flex;align-items:center;gap:8px;font-weight:900;font-size:13px;letter-spacing:.14em;text-transform:uppercase;background:var(--y500);color:var(--g950);padding:8px 16px;border-radius:999px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.alg-badge svg{width:18px;height:18px;color:#E0173F}
+.alg h2{font-size:clamp(52px,7.4vw,118px);margin-top:20px;text-shadow:0 6px 0 rgba(6,40,26,.5),0 18px 40px rgba(0,0,0,.35)}
+.alg h2 span{display:block;color:var(--y300)}
+.alg-lead{font-size:clamp(18px,1.6vw,22px);color:#EAF4E6;max-width:32em;margin-top:20px}
+.alg-lead b{color:var(--white)}
+.alg-facts{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:28px}
+.alg-fact{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.96);color:var(--g900);border-radius:20px;padding:16px 18px;box-shadow:var(--sh-lg)}
+.alg-fact .ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--grad-g);color:#fff;font:800 26px var(--f-display)}
+.alg-fact .ic svg{width:28px;height:28px}
+.alg-fact small{display:block;font-weight:900;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#E0173F}
+.alg-fact strong{display:block;font:800 19px/1.15 var(--f-display)}
+.alg-fact em{display:block;font-style:normal;font-size:14px;color:var(--muted)}
+.alg-price{background:var(--grad-y)}
+.alg-price .ic{background:var(--g900)}
+.alg-price strong{font-size:38px;line-height:1;color:var(--g950)}
+.alg-price em{color:var(--g900);font-weight:700}
+.alg .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.alg .ctas svg{width:20px;height:20px}
+.alg-ig{background:linear-gradient(135deg,#FEDA75,#FA7E1E 30%,#D62976 60%,#4F5BD5);color:#fff;box-shadow:0 12px 26px -12px rgba(214,41,118,.9)}
+.alg-ig:hover{transform:translateY(-2px)}
+.alg-stamp{display:inline-block;margin-top:26px;font:800 clamp(22px,2.4vw,32px) var(--f-display);color:#D4143C;background:#fff;border:5px solid #D4143C;border-radius:16px;padding:8px 22px;transform:rotate(-3deg);box-shadow:0 14px 30px -12px rgba(0,0,0,.5);letter-spacing:.02em;text-transform:uppercase}
+/* ruta antes → ahora */
+.alg-route{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:0 18px;padding-bottom:20px}
+.alg-card{margin:0;background:#fff;border-radius:22px;padding:10px 10px 0;box-shadow:var(--sh-lg);position:relative}
+.alg-card .ph{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+.alg-card .ph img{width:100%;height:100%;object-fit:cover}
+.alg-card figcaption{font:800 19px var(--f-display);color:var(--g900);text-align:center;padding:10px 6px 12px}
+.alg-card figcaption b{color:#E0173F}
+.alg-card.antes{grid-column:1;grid-row:1;transform:rotate(-3deg);margin-top:30px}
+.alg-card.ahora{grid-column:2;grid-row:1;transform:rotate(2.5deg);box-shadow:0 0 0 6px var(--y500),var(--sh-lg)}
+.alg-card.ahora .ph{aspect-ratio:4/3}
+.alg-card.ahora .ph img{object-position:30% 40%;transform:scale(1.25);transform-origin:30% 40%}
+.alg-sign{position:absolute;left:8%;top:8%;display:flex;flex-direction:column;align-items:center;font:800 15px/1.05 var(--f-display);color:#3B2205;padding:7px 10px;border-radius:8px;transform:rotate(-4deg);background:repeating-linear-gradient(0deg,#E8B86A 0 13%,#D9A456 13% 15%);border:3px solid #7A4A12;box-shadow:0 8px 14px rgba(0,0,0,.45);text-transform:uppercase}
+.alg-sign small{font-size:12px;text-transform:none}
+.alg-pin{position:absolute;right:16%;top:6%;width:56px;height:56px;color:#E0173F;filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+.alg-pin svg{width:100%;height:100%}
+.alg-fox{position:absolute;right:-46px;bottom:-54px;height:170px;width:auto;transform:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.4));pointer-events:none}
+.alg-road{grid-column:1/-1;grid-row:2;position:relative;height:120px;margin-top:-26px}
+.alg-road svg{position:absolute;inset:0;width:100%;height:100%}
+.alg-car{position:absolute;left:0;top:0;font-size:34px;line-height:1;offset-path:path("M0 90 C 90 120, 170 0, 300 40");offset-rotate:0deg;transform:scaleX(-1)}
+.alg-km{position:absolute;left:50%;top:50%;transform:translate(-50%,-30%) rotate(-3deg);display:flex;flex-direction:column;align-items:center;background:var(--grad-y);color:var(--g950);font-weight:800;font-size:13px;border:4px solid #fff;border-radius:16px;padding:6px 16px;box-shadow:0 12px 24px -10px rgba(0,0,0,.6)}
+.alg-km b{font:800 34px/1 var(--f-display)}
+/* tira de juegos */
+.alg-rides{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.alg-rides li{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;background:var(--g900);box-shadow:0 0 0 5px var(--y500),var(--sh-lg)}
+.alg-rides img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.alg-rides li:hover img{transform:scale(1.06)}
+.alg-rides span{position:absolute;left:10px;right:10px;bottom:10px;text-align:center;font:800 15px var(--f-display);color:#fff;background:linear-gradient(135deg,var(--g600),var(--g900));border:3px solid #fff;border-radius:12px;padding:5px 6px}
+@media (prefers-reduced-motion:no-preference){
+  .alg-rays{animation:algspin 60s linear infinite}
+  .alg-car{animation:algdrive 4.5s var(--ease) infinite}
+  .alg-pin{animation:algbob 1.6s ease-in-out infinite}
+  .alg-stamp{animation:algpulse 2.4s ease-in-out infinite}
+}
+@keyframes algspin{to{transform:rotate(360deg)}}
+@keyframes algdrive{0%{offset-distance:0%}70%,100%{offset-distance:100%}}
+@keyframes algbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes algpulse{0%,100%{transform:rotate(-3deg) scale(1)}50%{transform:rotate(-3deg) scale(1.05)}}
+@media (max-width:1000px){
+  .alg{padding-top:130px}
+  .alg-grid{grid-template-columns:1fr;gap:40px}
+  .alg-rides{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:560px){
+  .alg-facts{grid-template-columns:1fr}
+  .alg-route{grid-template-columns:1fr;gap:0}
+  .alg-card.antes,.alg-card.ahora{grid-column:1;margin:0}
+  .alg-card.antes{grid-row:1}
+  .alg-road{grid-row:2;margin:4px 0 8px;height:110px}
+  .alg-card.ahora{grid-row:3}
+  .alg-fox{height:130px;right:-10px;bottom:-40px}
+  .alg-rides{grid-template-columns:repeat(2,1fr)}
+  .alg .ctas .btn{flex:1 1 auto}
+}
+.nav a.nav-new{background:var(--y500);color:var(--g950);border-radius:999px}

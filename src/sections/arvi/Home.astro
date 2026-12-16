@@ -1,6 +1,7 @@
 ---
 // Página completa del rediseño ARVI 2026 (secciones marcadas con id)
 import Redes from './Redes.astro'
+import Algarrobo from './Algarrobo.astro'
 ---
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -34,6 +35,7 @@ import Redes from './Redes.astro'
   <div class="wrap">
     <a class="logo" href="#inicio" aria-label="ARVI inicio"><img src="/img/logo.webp" alt="ARVI Entretenciones Infantiles" width="180" height="54"></a>
     <nav class="nav" id="nav" aria-label="Principal">
+      <a class="nav-new" href="#algarrobo">Algarrobo</a>
       <a href="#juegos">Juegos</a>
       <a href="/catalogo/">Catálogo</a>
       <a href="#sustentable">Sustentable</a>
@@ -48,6 +50,8 @@ import Redes from './Redes.astro'
 </header>
 
 <main id="inicio">
+  <Algarrobo />
+
   <section class="hero">
     <img class="poster" src="/img/hero-poster.webp" alt="">
     <video id="heroVideo" autoplay muted loop playsinline poster="/img/hero-poster.webp" aria-label="Juegos ARVI en acción"><source src="/media/hero.mp4" type="video/mp4"></video>
