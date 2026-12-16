@@ -1,85 +1,46 @@
 ---
-// Anuncio destacado: ARVI Algarrobo en su nueva ubicación (diciembre 2026)
+// ARVI Algarrobo · nueva ubicación (usa el mismo diseño de bloque "summer" del sitio)
 const MAPS = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Camino Algarrobo Mirasol, Lote B, La Vega 3, Algarrobo, Valparaíso')
 const WA = 'https://wa.me/56988082320?text=' + encodeURIComponent('Hola ARVI, quiero información del parque en Algarrobo')
-const juegos = [
-  ['alg-dragon', 'Montaña Rusa Dragón'],
-  ['alg-tagada', 'Tagadá'],
-  ['alg-rueda', 'Rueda'],
-  ['alg-barco', 'Barco Pirata'],
-  ['alg-carrusel', 'Carrusel'],
-  ['alg-globos', 'Globos Samba'],
-]
+const juegos = ['Montaña Rusa Dragón', 'Tagadá', 'Rueda', 'Barco Pirata', 'Carrusel', 'Globos Samba']
 ---
 
-<section class="alg" id="algarrobo" aria-labelledby="alg-title">
-  <div class="alg-rays" aria-hidden="true"></div>
-  <svg class="alg-bunting" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 6 Q150 58 300 6 T600 6 T900 6 T1200 6" fill="none" stroke="#fff" stroke-width="2" />
-    {Array.from({ length: 24 }, (_, i) => {
-      const x = i * 50 + 25
-      const u = (x % 300) / 300
-      const y = 6 + Math.sin(Math.PI * u) * 26
-      return <path d={`M${x - 18} ${y} L${x + 18} ${y} L${x} ${y + 34} Z`} fill={['#FFC107', '#FFFFFF', '#8DC63F', '#F2A900'][i % 4]} />
-    })}
-  </svg>
-
-  <div class="wrap alg-grid">
-    <div class="alg-copy">
-      <span class="alg-badge"><svg><use href="#i-pin" /></svg>Nueva ubicación · Temporada de verano</span>
-      <h2 id="alg-title">¡Volvimos a <span>Algarrobo!</span></h2>
-      <p class="alg-lead">Después de <b>14 años</b> en el mismo lugar, nos trasladamos <b>1,5 km más hacia Mirasol</b>. Ven a disfrutar <b>como siempre</b> en ARVI Algarrobo.</p>
-
-      <div class="alg-facts">
-        <div class="alg-fact">
-          <span class="ic"><svg><use href="#i-pin" /></svg></span>
-          <div><small>Dirección</small><strong>Camino Algarrobo–Mirasol, Lote B, La Vega 3</strong><em>Algarrobo, Región de Valparaíso</em></div>
-        </div>
-        <div class="alg-fact alg-price">
-          <span class="ic">$</span>
-          <div><small>Boleto</small><strong>$2.000</strong><em>Precios para toda la comunidad</em></div>
-        </div>
-      </div>
-
-      <div class="ctas">
-        <a class="btn btn-y" href={MAPS} target="_blank" rel="noopener"><svg><use href="#i-pin" /></svg>Cómo llegar</a>
-        <a class="btn btn-w" href={WA} target="_blank" rel="noopener"><svg><use href="#i-wa" /></svg>WhatsApp</a>
-        <a class="btn alg-ig" href="https://www.instagram.com/arvi.cl" target="_blank" rel="noopener"><svg><use href="#i-ig" /></svg>@arvi.cl</a>
-      </div>
-      <p class="alg-stamp">¡No aceptes imitaciones!</p>
-    </div>
-
-    <div class="alg-route" aria-label="Nos trasladamos 1,5 km hacia Mirasol">
-      <figure class="alg-card antes">
-        <div class="ph">
-          <img src="/img/alg-antes.webp" alt="Terreno donde estuvo ARVI Algarrobo durante 14 años" width="900" height="675" loading="eager" />
-          <span class="alg-sign">¡Nos trasladamos!<small>1,5 km ➜ Mirasol</small></span>
-        </div>
-        <figcaption>Donde estuvimos <b>14 años</b></figcaption>
-      </figure>
-
-      <div class="alg-road" aria-hidden="true">
-        <svg viewBox="0 0 300 120" preserveAspectRatio="none"><path id="alg-road" d="M0 90 C 90 120, 170 0, 300 40" fill="none" stroke="#3d3d3d" stroke-width="26" stroke-linecap="round" /><path d="M0 90 C 90 120, 170 0, 300 40" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 9" /></svg>
-        <span class="alg-car">🚗</span>
-        <span class="alg-km"><b>1,5 km</b>más hacia Mirasol ➜</span>
-      </div>
-
-      <figure class="alg-card ahora">
-        <div class="ph">
-          <img src="/img/alg-ahora.webp" alt="Recreación del parque ARVI en su nueva ubicación de Algarrobo" width="1400" height="1050" loading="eager" />
-          <span class="alg-pin"><svg><use href="#i-pin" /></svg></span>
-        </div>
-        <figcaption>¡Ahora estamos <b>aquí</b>!</figcaption>
-        <img class="alg-fox" src="/img/mascota-4.webp" alt="" />
-      </figure>
-    </div>
-  </div>
-
+<section class="summer" id="algarrobo">
+  <div class="sun" aria-hidden="true"></div>
   <div class="wrap">
-    <ul class="alg-rides" aria-label="Juegos mecánicos en ARVI Algarrobo">
-      {juegos.map(([img, name]) => (
-        <li><img src={`/img/${img}.webp`} alt={name} width="720" height="960" loading="lazy" /><span>{name}</span></li>
-      ))}
-    </ul>
+    <div class="sum-head rv">
+      <span class="sum-tag">Nueva ubicación</span>
+      <h2 class="sum-title">¡Volvimos a <em>Algarrobo!</em></h2>
+      <p class="sub">Después de 14 años, nos trasladamos <b>1,5 km más hacia Mirasol</b>. Ven a disfrutar como siempre en ARVI Algarrobo.</p>
+      <div class="price" aria-label="Boleto a 2.000 pesos, precios para toda la comunidad"><span class="p-top">Boleto</span><span class="p-mid"><small>solo a</small>$2.000</span><span class="p-foot">Precios para toda la comunidad</span></div>
+    </div>
+    <div class="sum-grid">
+      <article class="spot hero-spot rv">
+        <span class="stamp" aria-hidden="true">Volvimos</span>
+        <span class="pin"><svg><use href="#i-pin" /></svg></span>
+        <span class="when">Algarrobo · Región de Valparaíso</span>
+        <h3>Algarrobo</h3>
+        <p><b class="alg-addr">Camino Algarrobo–Mirasol, Lote B, La Vega 3</b>A 1,5 km hacia Mirasol de donde estuvimos los últimos 14 años.</p>
+        <ul class="alg-games" aria-label="Juegos mecánicos">{juegos.map((j) => <li>{j}</li>)}</ul>
+        <div class="alg-ctas">
+          <a class="btn btn-y" href={MAPS} target="_blank" rel="noopener"><svg><use href="#i-pin" /></svg>Cómo llegar</a>
+          <a class="btn btn-w" href={WA} target="_blank" rel="noopener"><svg><use href="#i-wa" /></svg>WhatsApp</a>
+        </div>
+        <img class="sum-mascot" src="/img/zorro-pirata.webp" alt="Zorro ARVI pirata" />
+      </article>
+      <article class="spot new-spot rv">
+        <span class="stamp" aria-hidden="true">Nos trasladamos</span>
+        <span class="pin"><svg><use href="#i-arrow" /></svg></span>
+        <span class="when">Antes → Ahora</span>
+        <div class="alg-move">
+          <figure><img src="/img/alg-antes.webp" alt="Terreno donde estuvo ARVI Algarrobo durante 14 años" width="900" height="675" loading="lazy" /><figcaption>Antes · 14 años</figcaption></figure>
+          <span class="alg-km" aria-hidden="true"><b>1,5 km</b>➜ Mirasol</span>
+          <figure class="now"><img src="/img/alg-ahora.webp" alt="Recreación del parque ARVI en su nueva ubicación de Algarrobo" width="1400" height="1050" loading="lazy" /><figcaption>¡Ahora aquí!</figcaption></figure>
+        </div>
+        <p class="lead">No aceptes imitaciones</p>
+        <a class="btn btn-g" href="https://www.instagram.com/arvi.cl" target="_blank" rel="noopener"><svg><use href="#i-ig" /></svg>Síguenos en @arvi.cl</a>
+      </article>
+    </div>
   </div>
+  <svg class="waves" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path class="w1" d="M0 60c120 30 240 30 360 0s240-30 360 0 240 30 360 0 240-30 360 0v60H0Z" /><path class="w2" d="M0 80c120-24 240-24 360 0s240 24 360 0 240-24 360 0 240 24 360 0v40H0Z" /></svg>
 </section>
