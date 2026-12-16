@@ -1,46 +1,71 @@
 ---
-// ARVI Algarrobo · nueva ubicación (usa el mismo diseño de bloque "summer" del sitio)
+// ARVI Algarrobo · nueva ubicación (bloque de temporada del sitio, versión destacada)
 const MAPS = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Camino Algarrobo Mirasol, Lote B, La Vega 3, Algarrobo, Valparaíso')
 const WA = 'https://wa.me/56988082320?text=' + encodeURIComponent('Hola ARVI, quiero información del parque en Algarrobo')
-const juegos = ['Montaña Rusa Dragón', 'Tagadá', 'Rueda', 'Barco Pirata', 'Carrusel', 'Globos Samba']
+const fotos = [
+  ['tagada-2', 'Tagadá'],
+  ['barco-2', 'Barco Pirata'],
+  ['rueda-1', 'Rueda'],
+  ['globos-1', 'Globos Samba'],
+  ['carrusel', 'Carrusel'],
+  ['tagada-publico', 'Tagadá'],
+  ['barco-1', 'Barco Pirata'],
+  ['dragon', 'Montaña Rusa Dragón'],
+]
+const cinta = ['¡Volvimos a Algarrobo!', '1,5 km hacia Mirasol', 'Boleto $2.000', 'No aceptes imitaciones', 'Juegos mecánicos']
 ---
 
-<section class="summer" id="algarrobo">
+<section class="summer alg" id="algarrobo">
   <div class="sun" aria-hidden="true"></div>
+  <div class="alg-confetti" aria-hidden="true">{Array.from({ length: 18 }, (_, i) => <i style={`--x:${(i * 53) % 100}%;--d:${(i % 6) * 0.9}s;--c:${['#1F9A3A', '#FFC107', '#8DC63F', '#F2A900', '#0F5A2B', '#fff'][i % 6]}`}></i>)}</div>
   <div class="wrap">
     <div class="sum-head rv">
-      <span class="sum-tag">Nueva ubicación</span>
-      <h2 class="sum-title">¡Volvimos a <em>Algarrobo!</em></h2>
-      <p class="sub">Después de 14 años, nos trasladamos <b>1,5 km más hacia Mirasol</b>. Ven a disfrutar como siempre en ARVI Algarrobo.</p>
+      <span class="sum-tag"><span class="alg-live" aria-hidden="true"></span>Nueva ubicación<span class="alg-tag-x"> · Temporada de verano</span></span>
+      <h2 class="sum-title alg-title">¡Volvimos a <em>Algarrobo!</em></h2>
+      <p class="alg-sub">Nueva ubicación, <b>la misma diversión de siempre.</b> Después de 14 años, nos trasladamos <mark>1,5 km más hacia Mirasol</mark>.</p>
       <div class="price" aria-label="Boleto a 2.000 pesos, precios para toda la comunidad"><span class="p-top">Boleto</span><span class="p-mid"><small>solo a</small>$2.000</span><span class="p-foot">Precios para toda la comunidad</span></div>
     </div>
+
     <div class="sum-grid">
-      <article class="spot hero-spot rv">
-        <span class="stamp" aria-hidden="true">Volvimos</span>
+      <article class="spot hero-spot alg-main rv">
+        <img class="alg-bg" src="/img/alg-ahora.webp" alt="" width="1400" height="1050" loading="lazy" />
+        <span class="stamp" aria-hidden="true">¡Volvimos!</span>
         <span class="pin"><svg><use href="#i-pin" /></svg></span>
-        <span class="when">Algarrobo · Región de Valparaíso</span>
-        <h3>Algarrobo</h3>
-        <p><b class="alg-addr">Camino Algarrobo–Mirasol, Lote B, La Vega 3</b>A 1,5 km hacia Mirasol de donde estuvimos los últimos 14 años.</p>
-        <ul class="alg-games" aria-label="Juegos mecánicos">{juegos.map((j) => <li>{j}</li>)}</ul>
+        <span class="when">ARVI Algarrobo · Región de Valparaíso</span>
+        <h3>Te esperamos</h3>
+        <p class="alg-addr"><svg><use href="#i-pin" /></svg>Camino Algarrobo–Mirasol, Lote B, La Vega 3</p>
+        <p>Montaña Rusa Dragón, Tagadá, Rueda, Barco Pirata y más juegos mecánicos para toda la familia.</p>
         <div class="alg-ctas">
           <a class="btn btn-y" href={MAPS} target="_blank" rel="noopener"><svg><use href="#i-pin" /></svg>Cómo llegar</a>
           <a class="btn btn-w" href={WA} target="_blank" rel="noopener"><svg><use href="#i-wa" /></svg>WhatsApp</a>
         </div>
         <img class="sum-mascot" src="/img/zorro-pirata.webp" alt="Zorro ARVI pirata" />
       </article>
-      <article class="spot new-spot rv">
+
+      <article class="spot new-spot alg-move-card rv">
         <span class="stamp" aria-hidden="true">Nos trasladamos</span>
-        <span class="pin"><svg><use href="#i-arrow" /></svg></span>
         <span class="when">Antes → Ahora</span>
-        <div class="alg-move">
-          <figure><img src="/img/alg-antes.webp" alt="Terreno donde estuvo ARVI Algarrobo durante 14 años" width="900" height="675" loading="lazy" /><figcaption>Antes · 14 años</figcaption></figure>
-          <span class="alg-km" aria-hidden="true"><b>1,5 km</b>➜ Mirasol</span>
-          <figure class="now"><img src="/img/alg-ahora.webp" alt="Recreación del parque ARVI en su nueva ubicación de Algarrobo" width="1400" height="1050" loading="lazy" /><figcaption>¡Ahora aquí!</figcaption></figure>
+        <div class="alg-route">
+          <figure class="a"><img src="/img/alg-antes.webp" alt="Terreno donde estuvo ARVI Algarrobo durante 14 años" width="900" height="675" loading="lazy" /><figcaption>Antes · 14 años</figcaption></figure>
+          <svg class="road" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M2 50 C 30 62, 60 0, 98 12" fill="none" stroke="#2b2b2b" stroke-width="9" stroke-linecap="round" /><path d="M2 50 C 30 62, 60 0, 98 12" fill="none" stroke="#fff" stroke-width="1.2" stroke-dasharray="4 3" /></svg>
+          <span class="car" aria-hidden="true">🚗</span>
+          <span class="km"><b>1,5 km</b>➜ Mirasol</span>
+          <figure class="b"><img src="/img/alg-ahora.webp" alt="Recreación del parque ARVI en su nueva ubicación" width="1400" height="1050" loading="lazy" /><figcaption>¡Ahora aquí!</figcaption></figure>
         </div>
-        <p class="lead">No aceptes imitaciones</p>
+        <p class="alg-stamp">¡No aceptes imitaciones!</p>
         <a class="btn btn-g" href="https://www.instagram.com/arvi.cl" target="_blank" rel="noopener"><svg><use href="#i-ig" /></svg>Síguenos en @arvi.cl</a>
       </article>
     </div>
   </div>
+
+  <div class="alg-photos rv" aria-label="Juegos de ARVI Algarrobo">
+    <div class="alg-track">
+      {[...fotos, ...fotos].map(([img, name], i) => (
+        <figure aria-hidden={i >= fotos.length ? 'true' : undefined}><img src={`/img/${img}.webp`} alt={i < fotos.length ? name : ''} loading="lazy" /><figcaption>{name}</figcaption></figure>
+      ))}
+    </div>
+  </div>
+
+  <div class="alg-ribbon" aria-hidden="true"><div class="track">{[...cinta, ...cinta, ...cinta, ...cinta].map((t) => <span>{t}</span>)}</div></div>
   <svg class="waves" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path class="w1" d="M0 60c120 30 240 30 360 0s240-30 360 0 240 30 360 0 240-30 360 0v60H0Z" /><path class="w2" d="M0 80c120-24 240-24 360 0s240 24 360 0 240-24 360 0 240 24 360 0v40H0Z" /></svg>
 </section>
