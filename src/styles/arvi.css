@@ -700,4 +700,9 @@ footer .fine{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.12);padding
 .alg-move-card .fox{height:175px;max-height:none;left:-96px;bottom:64px}
 @media (max-width:900px){.alg-move-card .fox{height:120px;left:auto;right:-8px;top:-56px;bottom:auto}}
 @media (max-width:900px){.alg-move-card .fox{height:112px;left:-4px;right:auto;top:-122px;bottom:auto;transform:scaleX(-1)}}
-@media (max-width:900px){.alg-move-card .fox{display:none}}
+.alg-move-card .mid .fox{position:absolute;left:50%;right:auto;top:auto;bottom:-4px;height:150px;width:auto;transform:translateX(-50%) scaleX(-1);z-index:3;filter:drop-shadow(0 10px 14px rgba(0,0,0,.45));animation:none}
+.alg-move-card .mid{min-height:330px;align-content:start;padding-top:20px}
+.alg-move-card .mid .km{transform:rotate(-4deg)}
+.alg-move-card .road{top:34%}
+@media (max-width:900px){.alg-move-card .mid{min-height:150px;padding-top:0;display:flex;align-items:center;justify-content:center;gap:10px}.alg-move-card .mid .fox{display:block;position:static;height:130px;transform:scaleX(-1)}}
+.alg-main .sum-mascot{bottom:16px!important;width:min(19%,190px)!important}
