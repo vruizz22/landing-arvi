@@ -1,6 +1,13 @@
 ---
 // Layout del rediseño ARVI 2026. Mantiene el SEO del layout original y usa src/styles/arvi.css
 import '@styles/arvi.css'
+const {
+  title = 'ARVI Chile · Juegos mecánicos, sustentables e inclusivos para eventos',
+  description = null,
+  canonical = 'https://arvi.cl/',
+  ogTitle = 'ARVI · La entretención de tu evento, resuelta',
+  ogDescription = 'Juegos mecánicos, sustentables e inclusivos con traslado, montaje y operación incluidos. De Arica a Punta Arenas. ¡No aceptes imitaciones!',
+} = Astro.props
 ---
 
 <!doctype html>
@@ -8,7 +15,7 @@ import '@styles/arvi.css'
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>ARVI Chile · Juegos mecánicos, sustentables e inclusivos para eventos</title>
+    <title>{title}</title>
 
     <!-- fallback clásico -->
     <!-- <link rel="icon" href="/favicon.ico"> -->
@@ -23,14 +30,11 @@ import '@styles/arvi.css'
 
     <!-- Meta Tags SEO -->
     <meta name="robots" content="index, follow" />
-    <meta
-      name="description"
-      content="Empresa Chilena de Juegos Mecánicos, Inflables y Sustentables para eventos. 
+    <meta name="description" content={description ?? `Empresa Chilena de Juegos Mecánicos, Inflables y Sustentables para eventos. 
       Atracciones modulares y remolcables, fáciles de instalar y transportar.
-      Servicios para municipios, colegios, empresas y eventos corporativos. Reserva hoy."
-    />
+      Servicios para municipios, colegios, empresas y eventos corporativos. Reserva hoy.`} />
 
-    <link rel="canonical" href="https://arvi.cl/" />
+    <link rel="canonical" href={canonical} />
 
     <!-- Etiquetas adicionales SEO -->
     <meta
@@ -43,12 +47,12 @@ import '@styles/arvi.css'
     <meta name="ICBM" content="-33.4372, -70.6506" />
 
     <!-- Open Graph / WhatsApp / Facebook (imagen liviana: WhatsApp no muestra previews de imágenes pesadas) -->
-    <meta property="og:url" content="https://arvi.cl/" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="ARVI Chile" />
     <meta property="og:locale" content="es_CL" />
-    <meta property="og:title" content="ARVI · La entretención de tu evento, resuelta" />
-    <meta property="og:description" content="Juegos mecánicos, sustentables e inclusivos con traslado, montaje y operación incluidos. De Arica a Punta Arenas. ¡No aceptes imitaciones!" />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
     <meta property="og:image" content="https://arvi.cl/og-arvi-2026.jpg" />
     <meta property="og:image:secure_url" content="https://arvi.cl/og-arvi-2026.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
