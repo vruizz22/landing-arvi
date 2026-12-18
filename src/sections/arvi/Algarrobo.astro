@@ -14,6 +14,28 @@ const fotos = [
 ]
 const cinta = ['¡Volvimos a Algarrobo!', '1,5 km hacia Mirasol', 'Boleto $2.000', 'No aceptes imitaciones', 'Juegos mecánicos']
 ---
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'AmusementPark',
+  name: 'ARVI Algarrobo · Juegos Arvi',
+  description: 'Parque de juegos mecánicos de ARVI en Algarrobo durante el verano: montaña rusa, tagadá, rueda, barco pirata, carrusel y más. Boleto $2.000.',
+  url: 'https://arvi.cl/#algarrobo',
+  telephone: '+56988082320',
+  priceRange: '$2.000',
+  image: 'https://arvi.cl/img/alg-ahora.webp',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Camino Algarrobo–Mirasol, Lote B, La Vega 3',
+    addressLocality: 'Algarrobo',
+    addressRegion: 'Valparaíso',
+    postalCode: '2710000',
+    addressCountry: 'CL',
+  },
+  hasMap: MAPS,
+  sameAs: ['https://www.instagram.com/arvi.cl/'],
+  parentOrganization: { '@type': 'Organization', name: 'ARVI', url: 'https://arvi.cl' },
+})} />
+
 
 <section class="summer alg" id="algarrobo">
   <div class="sun" aria-hidden="true"></div>
