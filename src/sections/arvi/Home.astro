@@ -1,18 +1,19 @@
 ---
 // Página completa del rediseño ARVI 2026 (secciones marcadas con id)
 import Redes from './Redes.astro'
-import Algarrobo from './Algarrobo.astro'
+import Algarrobo from './algarrobo/Inicio.astro'
 import Sprite from './Sprite.astro'
 ---
 
 <Sprite />
 
+<a class="av-aviso" href="/algarrobo/"><span>¡Volvimos a Algarrobo!</span> Estamos a 1,5 km de donde siempre, hacia Mirasol <b>Ver el parque</b></a>
 <div class="progress" id="progress" aria-hidden="true"></div>
 <header class="top" id="top">
   <div class="wrap">
     <a class="logo" href="#inicio" aria-label="ARVI inicio"><img src="/img/logo.webp" alt="ARVI Entretenciones Infantiles" width="180" height="54"></a>
     <nav class="nav" id="nav" aria-label="Principal">
-      <a href="#algarrobo">Algarrobo</a>
+      <a class="nav-alg" href="/algarrobo/">Algarrobo</a>
       <a href="#juegos">Juegos</a>
       <a href="/catalogo/">Catálogo</a>
       <a href="#sustentable">Sustentable</a>
@@ -302,7 +303,7 @@ import Sprite from './Sprite.astro'
 <footer>
   <div class="wrap">
     <div><img src="/img/logo.webp" alt="ARVI" width="170" style="height:auto;margin-bottom:16px"><p><b>No aceptes imitaciones.</b> Más de 20 años diseñando, fabricando y operando juegos mecánicos y sustentables en Chile.</p></div>
-    <div><h4>Mundos ARVI</h4><p><a href="#juegos">Juegos mecánicos</a><br><a href="#sustentable">ARVI Sustentable</a><br><a href="#arvi-happy">ARVI Happy</a><br><a href="#arvi-seguro">ARVI Seguro</a></p></div>
+    <div><h4>Mundos ARVI</h4><p><a href="/algarrobo/">ARVI Algarrobo</a><br><a href="#juegos">Juegos mecánicos</a><br><a href="#sustentable">ARVI Sustentable</a><br><a href="#arvi-happy">ARVI Happy</a><br><a href="#arvi-seguro">ARVI Seguro</a></p></div>
     <div><h4>Descargas</h4><p><a href="/catalogo/">Catálogo de juegos</a><br><a href="/happy/">Info ARVI Happy</a><br><a href="/descargas/arvi-sustentable-convenio-municipalidades.pdf" target="_blank" rel="noopener">Convenio municipalidades</a><br><a href="/descargas/arvi-happy-informacion-2026.pdf" target="_blank" rel="noopener">ARVI Happy</a><br><a href="/descargas/arvi-happy-convenio-funcionarios-municipales.pdf" target="_blank" rel="noopener">Convenio funcionarios</a><br><a href="/descargas/arvi-seguro-propuesta.pdf" target="_blank" rel="noopener">ARVI Seguro</a></p></div>
     <div><h4>Contacto</h4><p>+569 8808 2320<br>info@arvi.cl<br><a href="https://www.instagram.com/arvi.cl/" target="_blank" rel="noopener">@arvi.cl</a><br><a href="https://www.instagram.com/arvihappy/" target="_blank" rel="noopener">@arvihappy</a></p></div>
     <div class="big" aria-hidden="true">ARVI.cl</div>

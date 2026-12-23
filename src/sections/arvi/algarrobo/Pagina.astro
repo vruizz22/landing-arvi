@@ -1,0 +1,393 @@
+---
+// Página /algarrobo/: mundo 3D de ARVI Algarrobo. Datos en ./datos.ts, estilos en src/styles/algarrobo.css, interacción en public/js/algarrobo.js
+import '@styles/algarrobo.css'
+import { DIRECCION, BOLETO, TEL, MAPS, WA, preguntas } from './datos'
+const otros = [
+  ['rueda-1', 'Rueda', 'Para mirar todo desde arriba.'],
+  ['barco-2', 'Barco pirata', 'Va y vuelve, cada vez más alto.'],
+  ['globos-1', 'Globos samba', 'Un vuelo suave para los más chicos.'],
+  ['carrusel', 'Carrusel', 'El clásico de todas las edades.'],
+]
+const videos = [
+  [
+    'volvimos',
+    '¡Volvimos a Algarrobo!',
+    'Dónde estamos ahora y qué trajimos este verano. 48 segundos.',
+  ],
+  ['autitos', 'Autitos chocadores', '¿Quién es quién en tu grupo? 52 segundos.'],
+]
+const A = '/algarrobo-assets/'
+---
+
+<header class="av-top" id="avTop">
+  <a class="av-logo" href="/" aria-label="ARVI, ir al inicio"
+    ><img src="/img/logo.webp" alt="ARVI Entretenciones Infantiles" width="180" height="54" /></a
+  >
+  <nav class="av-nav" aria-label="Página de Algarrobo">
+    <a href="#llegar">Dónde estamos</a>
+    <a href="#juegos">Juegos</a>
+    <a href="#videos">Videos</a>
+    <a href="#preguntas">Preguntas</a>
+    <a href="/">ARVI para eventos</a>
+  </nav>
+  <a class="av-btn av-btn-sol" href={MAPS} target="_blank" rel="noopener"
+    ><svg aria-hidden="true"><use href="#i-pin"></use></svg>Cómo llegar</a
+  >
+</header>
+
+<main class="av">
+  <section class="av-hero" id="avHero">
+    <div class="av-rayos" aria-hidden="true"></div>
+    <img class="av-nube n1" src={A + 's-cloud.webp'} alt="" width="501" height="220" />
+    <img class="av-nube n2" src={A + 's-cloud.webp'} alt="" width="501" height="220" />
+    <img class="av-nube n3" src={A + 's-cloud.webp'} alt="" width="501" height="220" />
+    <div class="av-mar" aria-hidden="true">
+      <svg viewBox="0 0 1440 220" preserveAspectRatio="none"
+        ><path
+          fill="#1FA6DC"
+          d="M0 40c120-26 240-26 360 0s240 26 360 0 240-26 360 0 240 26 360 0v180H0Z"></path><path
+          fill="#2CC6E6"
+          d="M0 86c120 24 240 24 360 0s240-24 360 0 240 24 360 0 240-24 360 0v134H0Z"></path><path
+          fill="#fff"
+          d="M0 134c120-20 240-20 360 0s240 20 360 0 240-20 360 0 240 20 360 0v86H0Z"></path><path
+          fill="#F7CF7A"
+          d="M0 150c120-20 240-20 360 0s240 20 360 0 240-20 360 0 240 20 360 0v70H0Z"></path></svg
+      >
+    </div>
+    <div class="av-hero-in">
+      <div class="av-hero-txt">
+        <h1>
+          <img
+            src={A + 't-titulo.webp'}
+            alt="¡Volvimos a Algarrobo!"
+            width="1500"
+            height="511"
+            fetchpriority="high"
+          />
+        </h1>
+        <p>
+          Somos los mismos ARVI de todos tus veranos. Ahora nos encuentras a <strong
+            >1,5 km de donde siempre</strong
+          >, siguiendo hacia Mirasol.
+        </p>
+        <div class="av-acc">
+          <a class="av-btn av-btn-sol av-btn-g" href={MAPS} target="_blank" rel="noopener"
+            ><svg aria-hidden="true"><use href="#i-pin"></use></svg>Cómo llegar</a
+          >
+          <a class="av-btn av-btn-cl av-btn-g" href="#juegos">Ver los juegos</a>
+        </div>
+      </div>
+      <div class="av-isla" id="avIsla">
+        <img
+          class="isla"
+          src={A + 'isla.webp'}
+          srcset={`${A}isla-m.webp 900w, ${A}isla.webp 1700w`}
+          sizes="(max-width: 900px) 100vw, 56vw"
+          alt="Maqueta 3D del parque ARVI Algarrobo: rueda, montaña rusa dragón, tobogán, carrusel, autitos chocadores y el arco de entrada"
+          width="1700"
+          height="1336"
+          fetchpriority="high"
+        />
+        <p class="av-boleto"><span>Cada boleto</span><b>{BOLETO}</b></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="av-ruta" id="llegar" aria-labelledby="ruta-t">
+    <div class="av-ruta-fija">
+      <canvas id="avRuta" aria-hidden="true"></canvas>
+      <div class="av-ruta-txt">
+        <h2 id="ruta-t">Nos cambiamos, pero estamos ahí mismo</h2>
+        <p class="av-km" id="avKm" aria-hidden="true"><b>0,0</b> km hacia Mirasol</p>
+      </div>
+      <div class="av-llegada" id="avLlegada">
+        <h3>{DIRECCION}</h3>
+        <p>A 1,5 km de donde estuvimos 14 años, por el camino a Mirasol.</p>
+        <div class="av-acc">
+          <a class="av-btn av-btn-ver" href={MAPS} target="_blank" rel="noopener"
+            ><svg aria-hidden="true"><use href="#i-pin"></use></svg>Abrir en Google Maps</a
+          >
+          <button
+            class="av-btn av-btn-li"
+            type="button"
+            id="avCopiar"
+            data-dir={DIRECCION + ', Algarrobo'}>Copiar dirección</button
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="av-noche" id="juegos" aria-labelledby="juegos-t">
+    <svg class="av-luces" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"
+      ><path
+        d="M0 8Q180 84 360 8T720 8 1080 8 1440 8"
+        fill="none"
+        stroke="#070A26"
+        stroke-width="4"
+        vector-effect="non-scaling-stroke"></path></svg
+    >
+    <div class="av-focos" aria-hidden="true">
+      {Array.from({ length: 16 }, (_, i) => <i style={`--i:${i}`} />)}
+    </div>
+    <div class="av-w">
+      <div class="av-pista-cab">
+        <h2 id="juegos-t">
+          <img
+            src={A + 't-autitos.webp'}
+            alt="Autitos chocadores"
+            width="1500"
+            height="688"
+            loading="lazy"
+          />
+        </h2>
+        <p>
+          Todos creen que manejan bien. Compruébalo aquí: <span class="solo-mouse"
+            >mueve el mouse</span
+          ><span class="solo-dedo">arrastra el dedo</span> y maneja el autito amarillo.
+        </p>
+      </div>
+      <div class="av-pista" id="avPista">
+        <canvas
+          id="avJuego"
+          tabindex="0"
+          role="application"
+          aria-label="Pista de autitos chocadores. Maneja el autito amarillo con el mouse, el dedo o las flechas del teclado."
+        ></canvas>
+        <p class="av-choques"><b id="avChoques">0</b> choques</p>
+      </div>
+      <div class="av-real">
+        <video
+          src="/media/algarrobo-choque.mp4"
+          poster={A + 'v-choque.webp'}
+          muted
+          loop
+          playsinline
+          preload="none"
+          data-auto
+          width="720"
+          height="900"
+          aria-label="Autitos chocadores de ARVI en acción"></video>
+        <p>
+          Así se ve de verdad. Rojo, azul y amarillo, con antena, volante y parachoques de goma.
+        </p>
+      </div>
+
+      <article class="av-est av-est-tag">
+        <div class="av-est-3d" id="avTagada" role="img" aria-label="Tagadá en 3D girando"></div>
+        <div class="av-est-txt">
+          <h2>Tagadá, la estrella de Algarrobo</h2>
+          <p>
+            Gira, salta y nadie se queda quieto. Agárrate firme: es el juego que todos vuelven a
+            pedir.
+          </p>
+        </div>
+        <img
+          class="av-foto"
+          src={A + 'f-tagada.webp'}
+          alt="Tagadá de ARVI funcionando con público"
+          width="844"
+          height="1500"
+          loading="lazy"
+        />
+      </article>
+
+      <article class="av-est av-est-dra">
+        <img
+          class="av-foto g"
+          src={A + 'f-dragon.webp'}
+          alt="Cabeza del dragón verde de la montaña rusa de ARVI"
+          width="745"
+          height="970"
+          loading="lazy"
+        />
+        <img
+          class="av-foto c"
+          src={A + 'f-rusa.webp'}
+          alt="Personas con los brazos arriba en la montaña rusa dragón"
+          width="844"
+          height="1500"
+          loading="lazy"
+        />
+        <div class="av-est-txt">
+          <h2>Montaña rusa dragón, lo nuevo en Algarrobo</h2>
+          <p>Sube despacio y baja gritando. Esta es la que todavía no conoces.</p>
+        </div>
+      </article>
+
+      <h2 class="av-otros-t">Y también están los de siempre</h2>
+      <ul class="av-otros">
+        {
+          otros.map(([img, n, d]) => (
+            <li>
+              <>
+                <img
+                  src={`/img/${img}.webp`}
+                  alt={`${n} de ARVI`}
+                  loading="lazy"
+                  width="600"
+                  height="800"
+                />
+                <h3>{n}</h3>
+                <p>{d}</p>
+              </>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="av-vid" id="videos" aria-labelledby="videos-t">
+    <div class="av-w av-vid-in">
+      <div class="av-vid-txt">
+        <h2 id="videos-t">Dale play</h2>
+        <p>Con sonido, por favor.</p>
+      </div>
+      {
+        videos.map(([id, t, d]) => (
+          <figure>
+            <div class="av-marco">
+              <video
+                id={`v-${id}`}
+                src={`/media/algarrobo-${id}.mp4`}
+                poster={`${A}v-${id}.webp`}
+                preload="none"
+                playsinline
+                width="720"
+                height="1280"
+              />
+              <button
+                class="av-play"
+                type="button"
+                data-video={`v-${id}`}
+                aria-label={`Reproducir ${t}`}
+              >
+                <svg aria-hidden="true">
+                  <use href="#i-play" />
+                </svg>
+              </button>
+            </div>
+            <figcaption>
+              <b>{t}</b>
+              {d}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="av-solo" aria-labelledby="solo-t">
+    <div class="av-w av-solo-in">
+      <img
+        class="av-equipo"
+        src={A + 'f-equipo.webp'}
+        alt="Equipo de ARVI con la bandera de Chile"
+        width="1125"
+        height="1500"
+        loading="lazy"
+      />
+      <div class="av-solo-txt">
+        <h2 id="solo-t">En Algarrobo, solo ARVI</h2>
+        <p>
+          Estuvimos catorce años en el mismo lugar y este verano seguimos contigo, un poco más cerca
+          de Mirasol.
+        </p>
+        <p>
+          Si ves otros juegos por ahí, fíjate bien en el nombre. <strong
+            >No aceptes imitaciones.</strong>
+        </p>
+        <p class="av-patente">
+          <img src="/img/logo.webp" alt="ARVI" width="180" height="54" loading="lazy" /><span
+            >Algarrobo</span>
+        </p>
+      </div>
+      <div class="av-mosaico">
+        <img
+          src={A + 'f-arco.webp'}
+          alt="Arco verde de entrada de ARVI Parque de Diversiones"
+          width="844"
+          height="1500"
+          loading="lazy"
+        />
+        <img
+          src={A + 'f-globos.webp'}
+          alt="Globos samba iluminados de noche"
+          width="900"
+          height="1200"
+          loading="lazy"
+        />
+        <img
+          src={A + 'f-tobogan.webp'}
+          alt="Tobogán de colores de noche"
+          width="900"
+          height="1200"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="av-preg" id="preguntas" aria-labelledby="preg-t">
+    <div class="av-w av-preg-in">
+      <h2 id="preg-t">Antes de venir</h2>
+      <div>
+        {
+          preguntas.map(({ q, a }, i) => (
+            <details open={i === 0}>
+              <>
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="av-fin" aria-labelledby="fin-t">
+    <div class="av-w">
+      <h2 id="fin-t">Te esperamos</h2>
+      <p>{DIRECCION}, Algarrobo</p>
+      <div class="av-acc">
+        <a class="av-btn av-btn-sol av-btn-g" href={MAPS} target="_blank" rel="noopener"
+          ><svg aria-hidden="true"><use href="#i-pin"></use></svg>Cómo llegar</a
+        >
+        <a class="av-btn av-btn-wa av-btn-g" href={WA} target="_blank" rel="noopener"
+          ><svg aria-hidden="true"><use href="#i-wa"></use></svg>{TEL}</a
+        >
+      </div>
+      <div class="av-fin-autos" aria-hidden="true">
+        <img src={A + 's-hy.webp'} alt="" width="812" height="760" loading="lazy" /><img
+          src={A + 's-hr.webp'}
+          alt=""
+          width="812"
+          height="760"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="av-pie">
+  <p>© ARVI Entretenciones Infantiles</p>
+  <p>
+    <a href="https://www.instagram.com/arvi.cl/" target="_blank" rel="noopener"
+      >Instagram @arvi.cl</a
+    ><a href="mailto:info@arvi.cl">info@arvi.cl</a><a href="/">Juegos para eventos</a><a
+      href="/catalogo/">Catálogo</a>
+  </p>
+</footer>
+
+<div class="av-barra">
+  <a href={MAPS} target="_blank" rel="noopener"
+    ><svg aria-hidden="true"><use href="#i-pin"></use></svg>Cómo llegar</a
+  >
+  <a href={WA} target="_blank" rel="noopener"
+    ><svg aria-hidden="true"><use href="#i-wa"></use></svg>WhatsApp</a
+  >
+</div>
+<script is:inline src="/js/algarrobo.js" defer></script>

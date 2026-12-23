@@ -7,6 +7,8 @@ const {
   canonical = 'https://arvi.cl/',
   ogTitle = 'ARVI · La entretención de tu evento, resuelta',
   ogDescription = 'Juegos mecánicos, sustentables e inclusivos con traslado, montaje y operación incluidos. De Arica a Punta Arenas. ¡No aceptes imitaciones!',
+  ogImage = 'https://arvi.cl/og-arvi-2026.jpg',
+  ogImageAlt = 'ARVI · La entretención de tu evento, resuelta',
 } = Astro.props
 ---
 
@@ -53,19 +55,19 @@ const {
     <meta property="og:locale" content="es_CL" />
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={ogDescription} />
-    <meta property="og:image" content="https://arvi.cl/og-arvi-2026.jpg" />
-    <meta property="og:image:secure_url" content="https://arvi.cl/og-arvi-2026.jpg" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:secure_url" content={ogImage} />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="ARVI · La entretención de tu evento, resuelta" />
+    <meta property="og:image:alt" content={ogImageAlt} />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="ARVI · La entretención de tu evento, resuelta" />
-    <meta name="twitter:description" content="Juegos mecánicos, sustentables e inclusivos para eventos en todo Chile." />
-    <meta name="twitter:image" content="https://arvi.cl/og-arvi-2026.jpg" />
-    <meta name="twitter:image:alt" content="ARVI · La entretención de tu evento, resuelta" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <!-- Datos estructurados Schema.org -->
     <script type="application/ld+json">
