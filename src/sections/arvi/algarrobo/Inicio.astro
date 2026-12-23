@@ -1,0 +1,61 @@
+---
+// Bloque de ARVI Algarrobo en el inicio de arvi.cl. Lleva a la página completa /algarrobo/
+import '@styles/algarrobo.css'
+import { BOLETO, MAPS } from './datos'
+const A = '/algarrobo-assets/'
+---
+
+<section class="av-ini" id="algarrobo" aria-labelledby="alg-t">
+  <div class="av-rayos" aria-hidden="true"></div>
+  <img class="av-nube n1" src={A + 's-cloud.webp'} alt="" width="501" height="220" loading="lazy" />
+  <img class="av-nube n3" src={A + 's-cloud.webp'} alt="" width="501" height="220" loading="lazy" />
+  <div class="av-mar" aria-hidden="true">
+    <svg viewBox="0 0 1440 220" preserveAspectRatio="none"
+      ><path
+        fill="#1FA6DC"
+        d="M0 40c120-26 240-26 360 0s240 26 360 0 240-26 360 0 240 26 360 0v180H0Z"></path><path
+        fill="#2CC6E6"
+        d="M0 86c120 24 240 24 360 0s240-24 360 0 240 24 360 0 240-24 360 0v134H0Z"></path><path
+        fill="#fff"
+        d="M0 150c120-20 240-20 360 0s240 20 360 0 240-20 360 0 240 20 360 0v70H0Z"></path></svg
+    >
+  </div>
+  <div class="av-ini-in">
+    <div class="av-ini-txt">
+      <h2 id="alg-t">
+        <img
+          src={A + 't-titulo.webp'}
+          alt="¡Volvimos a Algarrobo!"
+          width="1500"
+          height="511"
+          loading="lazy"
+        />
+      </h2>
+      <p>
+        Los mismos ARVI de todos tus veranos, ahora a <strong>1,5 km de donde siempre</strong>,
+        hacia Mirasol. Montaña rusa dragón, Tagadá, autitos chocadores y más.
+      </p>
+      <div class="av-acc">
+        <a class="av-btn av-btn-sol av-btn-g" href="/algarrobo/">Ver el parque</a>
+        <a class="av-btn av-btn-cl av-btn-g" href={MAPS} target="_blank" rel="noopener"
+          ><svg aria-hidden="true"><use href="#i-pin"></use></svg>Cómo llegar</a
+        >
+      </div>
+    </div>
+    <div class="av-isla">
+      <a href="/algarrobo/" tabindex="-1" aria-hidden="true"
+        ><img
+          class="isla"
+          src={A + 'isla.webp'}
+          srcset={`${A}isla-m.webp 900w, ${A}isla.webp 1700w`}
+          sizes="(max-width: 900px) 100vw, 56vw"
+          alt=""
+          width="1700"
+          height="1336"
+          loading="lazy"
+        /></a
+      >
+      <p class="av-boleto"><span>Cada boleto</span><b>{BOLETO}</b></p>
+    </div>
+  </div>
+</section>

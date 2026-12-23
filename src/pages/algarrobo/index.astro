@@ -1,34 +1,57 @@
 ---
 import LayoutArvi from '@layouts/LayoutArvi.astro'
 import Sprite from '@sections/arvi/Sprite.astro'
-import Algarrobo from '@sections/arvi/Algarrobo.astro'
+import Pagina from '@sections/arvi/algarrobo/Pagina.astro'
+import { DIRECCION, MAPS, preguntas } from '@sections/arvi/algarrobo/datos'
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'AmusementPark',
+      '@id': 'https://arvi.cl/algarrobo/#parque',
+      name: 'ARVI Algarrobo',
+      alternateName: ['Juegos ARVI Algarrobo', 'Parque ARVI Algarrobo'],
+      description:
+        'Parque de juegos mecánicos de ARVI en Algarrobo: montaña rusa dragón, Tagadá, autitos chocadores, rueda, barco pirata, globos samba y carrusel. Boleto $2.000.',
+      url: 'https://arvi.cl/algarrobo/',
+      telephone: '+56988082320',
+      priceRange: '$2.000',
+      image: ['https://arvi.cl/og-algarrobo.jpg', 'https://arvi.cl/algarrobo-assets/f-arco.webp'],
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: DIRECCION,
+        addressLocality: 'Algarrobo',
+        addressRegion: 'Valparaíso',
+        postalCode: '2710000',
+        addressCountry: 'CL',
+      },
+      hasMap: MAPS,
+      sameAs: ['https://www.instagram.com/arvi.cl/'],
+      parentOrganization: { '@type': 'Organization', name: 'ARVI', url: 'https://arvi.cl' },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: preguntas.map(({ q, a }) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    },
+  ],
+}
 ---
 
 <LayoutArvi
-  title="ARVI Algarrobo · Nueva ubicación: Camino Algarrobo–Mirasol, Lote B, La Vega 3"
-  description="ARVI Algarrobo, el parque de juegos de siempre, ahora en Camino Algarrobo–Mirasol, Lote B, La Vega 3 (1,5 km hacia Mirasol). Montaña rusa, tagadá, rueda, barco pirata, carrusel y más. Boleto $2.000. ¡No aceptes imitaciones!"
+  title="ARVI Algarrobo: juegos mecánicos en Camino Algarrobo–Mirasol"
+  description="¡Volvimos a Algarrobo! Montaña rusa dragón, Tagadá, autitos chocadores y más, a 1,5 km de donde siempre. Camino Algarrobo–Mirasol, Lote B, La Vega 3. Boleto $2.000."
   canonical="https://arvi.cl/algarrobo/"
-  ogTitle="ARVI Algarrobo · ¡Volvimos! Nueva ubicación"
-  ogDescription="Camino Algarrobo–Mirasol, Lote B, La Vega 3 · 1,5 km hacia Mirasol · Boleto $2.000 · ¡No aceptes imitaciones!"
+  ogTitle="ARVI Algarrobo: ¡volvimos!"
+  ogDescription="Camino Algarrobo–Mirasol, Lote B, La Vega 3. A 1,5 km de donde siempre, hacia Mirasol. Boleto $2.000."
+  ogImage="https://arvi.cl/og-algarrobo.jpg"
+  ogImageAlt="ARVI Algarrobo, ¡volvimos! Parque de juegos en Camino Algarrobo–Mirasol"
 >
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   <Sprite />
-  <header class="top" id="top" style="background:#0a4d25;position:sticky;top:0;z-index:50">
-    <div class="wrap">
-      <a class="logo" href="/" aria-label="ARVI inicio"><img src="/img/logo.webp" alt="ARVI Entretenciones Infantiles" width="180" height="54"></a>
-      <nav class="nav" aria-label="Principal">
-        <a href="/#juegos">Juegos</a>
-        <a href="/catalogo/">Catálogo</a>
-        <a href="/">Inicio</a>
-      </nav>
-    </div>
-  </header>
-  <main style="padding-top:8px">
-    <h1 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">ARVI Algarrobo: nueva ubicación en Camino Algarrobo–Mirasol, Lote B, La Vega 3</h1>
-    <Algarrobo />
-  </main>
-  <footer style="background:#0a4d25;color:#fff;text-align:center;padding:28px 16px;font:600 15px/1.6 system-ui,sans-serif">
-    <p><b>ARVI Algarrobo</b> · Camino Algarrobo–Mirasol, Lote B, La Vega 3, Algarrobo</p>
-    <p>WhatsApp <a style="color:#ffd84a" href="https://wa.me/56988082320">+56 9 8808 2320</a> · <a style="color:#ffd84a" href="https://www.instagram.com/arvi.cl/">@arvi.cl</a> · <a style="color:#ffd84a" href="/">arvi.cl</a></p>
-  </footer>
-  <a class="wa-float" href="https://wa.me/56988082320?text=Hola%20ARVI%2C%20quiero%20informaci%C3%B3n%20del%20parque%20en%20Algarrobo" target="_blank" rel="noopener" aria-label="Escribir a ARVI por WhatsApp"><svg><use href="#i-wa"/></svg><span>WhatsApp</span></a>
+  <Pagina />
 </LayoutArvi>
